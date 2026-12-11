@@ -1,0 +1,24 @@
+class Solution {
+  public:
+    int countSubarray(vector<int>& arr) {
+        unordered_map<int, int> mp;
+
+        int sum = 0;
+        int count = 0;
+
+        mp[0] = 1;
+        for(int i = 0; i < arr.size(); i++) {
+
+            if(arr[i] == 1)
+                sum++;
+            else
+                sum--;
+
+            count += mp[sum];
+
+            mp[sum]++;
+        }
+
+        return count;
+    }
+};
